@@ -1,0 +1,6 @@
+node_modules/
+.env
+
+# Models are kept local for now (not published yet) - only the sample user model is pushed
+src/models/*
+!src/models/user.model.js
