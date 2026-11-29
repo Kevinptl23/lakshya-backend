@@ -1,5 +1,29 @@
 node_modules/
+
+# Secrets (keep .env.example, it has no real values)
 .env
+.env.*
+!.env.example
 
 # Architecture docs are kept local (not published to GitHub)
 docs/
+
+# Local dev database and uploaded files (npm run dev:local)
+.data/
+
+# Backups downloaded from the admin panel (contain personal data)
+*.ndjson.gz
+
+# Kept on this computer only (not needed to run the app)
+scripts/
+tests/
+vitest.config.js
+postman/
+
+# Logs, test coverage, OS and editor files
+*.log
+coverage/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
