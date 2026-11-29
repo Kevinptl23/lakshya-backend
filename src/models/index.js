@@ -6,6 +6,7 @@ import StaffUser from './auth/staffUser.model.js';
 import LoginSession from './auth/loginSession.model.js';
 import LoginLog from './auth/loginLog.model.js';
 import AuditLog from './auth/auditLog.model.js';
+import VerificationCode from './auth/verificationCode.model.js';
 
 // Website content (CMS)
 import SiteSettings from './cms/siteSettings.model.js';
@@ -61,6 +62,7 @@ export const models = {
   LoginSession,
   LoginLog,
   AuditLog,
+  VerificationCode,
   SiteSettings,
   Page,
   Menu,
@@ -118,6 +120,7 @@ export {
   LoginSession,
   LoginLog,
   AuditLog,
+  VerificationCode,
   SiteSettings,
   Page,
   Menu,
