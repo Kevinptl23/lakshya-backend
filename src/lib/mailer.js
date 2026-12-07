@@ -1,6 +1,7 @@
 import nodemailer from 'nodemailer';
 import env from '../config/env.js';
 import logger from '../core/logger.js';
+import { toPlainText } from './html.js';
 
 /**
  * Sends one email. Only the email job calls this (never call it inside a request).
@@ -36,7 +37,10 @@ export async function sendMail({ from, ...msg }) {
   if (!env.emailEnabled) {
     outbox.push({ ...msg, messageId: info.messageId });
     if (outbox.length > 500) outbox.shift();
-    logger.info({ to: msg.to, subject: msg.subject }, 'Email (not sent: SMTP_USER / SMTP_PASS are not set)');
+    // Outside production the text is printed too, so codes and reset links can be used locally.
+    // Never in production: it would put login codes and reset links in the logs.
+    const text = env.isProd ? undefined : msg.text || toPlainText(msg.html);
+    logger.info({ to: msg.to, subject: msg.subject, text }, 'Email (not sent: SMTP_USER / SMTP_PASS are not set)');
   }
   return { provider: env.emailEnabled ? env.SMTP_HOST : 'console', messageId: info.messageId };
 }
