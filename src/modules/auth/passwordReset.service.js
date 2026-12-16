@@ -54,7 +54,7 @@ export async function forgotPassword({ accountType, identifier }) {
     principalId: account._id,
     ttlMinutes: RESET_MINUTES,
   });
-  const resetUrl = `${env.APP_URL}/reset-password?type=${accountType}&token=${encodeURIComponent(challengeId)}`;
+  const resetUrl = `${env.PORTAL_URL}/reset-password?type=${accountType}&token=${encodeURIComponent(challengeId)}`;
   const options = {
     templateKey: 'password_reset',
     toType: accountType === 'student' ? 'guardian' : accountType,

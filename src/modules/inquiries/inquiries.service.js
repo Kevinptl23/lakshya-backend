@@ -130,7 +130,7 @@ export async function submitInquiry(data, ctx) {
   await sendEmailToMany(school.inquiryAlertTo, {
     templateKey: 'inquiry_alert',
     toType: 'staff',
-    data: { ...data, adminUrl: `${env.APP_URL}/admin/inquiries/${inquiry._id}` },
+    data: { ...data, adminUrl: `${env.PORTAL_URL}/admin/inquiries/${inquiry._id}` },
     idempotencyKey: `inquiry-alert:${inquiry._id}`,
   });
   if (data.email) {

@@ -129,7 +129,7 @@ export async function afterResultsPublished({ examId, notify, publishedAt }) {
         templateKey: 'result_published',
         toType: 'guardian',
         toId: student._id,
-        data: { studentName: [student.firstName, student.lastName].filter(Boolean).join(' '), examName: exam.name, portalUrl: `${env.APP_URL}/student/results` },
+        data: { studentName: [student.firstName, student.lastName].filter(Boolean).join(' '), examName: exam.name, portalUrl: `${env.PORTAL_URL}/student/results` },
         idempotencyKey: `result-published:${result._id}`,
         meta: { resultId: result._id },
       },

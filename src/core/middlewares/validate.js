@@ -1,4 +1,5 @@
 import { badRequest } from '../errors.js';
+import { describe } from '../routeDoc.js';
 
 const formatIssues = (issues, location) =>
   issues.map((i) => ({ field: [location, ...i.path].join('.'), message: i.message }));
@@ -10,7 +11,7 @@ const formatIssues = (issues, location) =>
  * (Express 5 does not allow overwriting req.query). req.body is also replaced.
  */
 export default function validate(schemas) {
-  return (req, _res, next) => {
+  return describe((req, _res, next) => {
     req.valid = req.valid ?? {};
     const issues = [];
 
@@ -28,5 +29,5 @@ export default function validate(schemas) {
 
     if (issues.length) return next(badRequest('Please check the highlighted fields', 'VALIDATION_ERROR', issues));
     next();
-  };
+  }, { schemas });
 }

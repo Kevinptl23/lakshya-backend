@@ -2,6 +2,7 @@ import multer from 'multer';
 import { fileTypeFromBuffer } from 'file-type';
 import { AppError, badRequest } from '../errors.js';
 import { hasBadKey } from './sanitize.js';
+import { describe } from '../routeDoc.js';
 
 /**
  * File upload (multipart/form-data) with strict checks:
@@ -46,7 +47,7 @@ export default function upload(kind, { field = 'file', required = false } = {}) 
     limits: { fileSize: rules.maxBytes, files: 1, fields: 50, fieldSize: 200 * 1024 },
   }).single(field);
 
-  return (req, res, next) => {
+  return describe((req, res, next) => {
     parser(req, res, async (err) => {
       if (err) {
         if (err.code === 'LIMIT_FILE_SIZE') return next(tooLarge(kind));
@@ -84,5 +85,5 @@ export default function upload(kind, { field = 'file', required = false } = {}) 
       };
       next();
     });
-  };
+  }, { upload: { kind, field, required, maxMB: rules.maxBytes / MB, types: rules.types } });
 }

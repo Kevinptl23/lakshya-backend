@@ -70,7 +70,7 @@ export async function notifyStaff(appt) {
       bookerName: appt.bookedBy.name,
       when: formatDateTime(appt.startAt, await timezone()),
       purpose: appt.purpose,
-      adminUrl: `${env.APP_URL}/admin/appointments/${appt._id}`,
+      adminUrl: `${env.PORTAL_URL}/admin/appointments/${appt._id}`,
     },
     idempotencyKey: `appointment-staff:${appt._id}:${appt.startAt.valueOf()}`,
   });

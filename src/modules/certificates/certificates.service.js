@@ -220,7 +220,7 @@ async function afterIssue(lc) {
     templateKey: 'lc_ready',
     toType: 'guardian',
     toId: lc.studentId,
-    data: { studentName: student ? fullName(student) : '', portalUrl: `${env.APP_URL}/student/certificates` },
+    data: { studentName: student ? fullName(student) : '', portalUrl: `${env.PORTAL_URL}/student/certificates` },
     idempotencyKey: `lc-ready:${lc._id}`,
   });
 }

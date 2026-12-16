@@ -42,7 +42,7 @@ export async function registerAlumni({ password, ...data }, photo, ctx) {
       templateKey: 'account_exists',
       toType: 'alumni',
       toId: existing._id,
-      data: { name: existing.name, loginUrl: `${env.APP_URL}/alumni/login`, forgotUrl: `${env.APP_URL}/alumni/forgot-password` },
+      data: { name: existing.name, loginUrl: `${env.APP_URL}/alumni/login`, forgotUrl: `${env.PORTAL_URL}/forgot-password?type=alumni` },
       idempotencyKey: `account-exists:${existing._id}:${new Date().toISOString().slice(0, 13)}`, // at most once an hour
     });
     return { ...fakeChallenge(), message: REGISTERED_MESSAGE };

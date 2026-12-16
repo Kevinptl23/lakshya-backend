@@ -1,6 +1,7 @@
 import { verifyAccessToken } from '../../lib/tokens.js';
 import LoginSession from '../../models/auth/loginSession.model.js';
 import { unauthorized, forbidden } from '../errors.js';
+import { describe } from '../routeDoc.js';
 
 /**
  * Checks the "Authorization: Bearer <token>" header.
@@ -29,7 +30,7 @@ async function isSessionActive(familyId) {
 export const forgetSessions = (familyIds) => (familyIds ? familyIds.forEach((id) => sessionCache.delete(id)) : sessionCache.clear());
 
 export default function authenticate(...allowedTypes) {
-  return async (req, _res, next) => {
+  return describe(async (req, _res, next) => {
     const header = req.get('authorization') ?? '';
     const [scheme, token] = header.split(' ');
     if (scheme !== 'Bearer' || !token) return next(unauthorized());
@@ -51,5 +52,5 @@ export default function authenticate(...allowedTypes) {
 
     req.auth = { id: payload.sub, type: payload.typ, roleId: payload.rid, sessionId: payload.sid };
     next();
-  };
+  }, { auth: allowedTypes.length ? allowedTypes : ['any'] });
 }

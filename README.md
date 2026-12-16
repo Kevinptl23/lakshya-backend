@@ -19,6 +19,16 @@ Without SMTP settings, emails are printed to the console. With local storage, fi
 The helper scripts (creating the first Super Admin, indexes, backup restore) are not part of this
 repository. Ask the project owner to run them against your database.
 
+## For frontend developers
+
+Ask the backend owner for these files (`docs/` and `postman/` are kept out of git):
+
+- `docs/FRONTEND-HANDOFF.md`: how to run everything locally, what is done, what the frontends still need.
+- `docs/API-REFERENCE.md`: every endpoint with who may call it (login + permission) and its exact fields.
+- `postman/Lakshya-API.postman_collection.json`: the same endpoints in Postman; run a login request once and the token is reused.
+
+Both reference files are generated from the code with `npm run docs:api`.
+
 ## How it fits together
 
 | Part | Where | What it does |

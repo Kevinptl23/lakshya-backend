@@ -1,6 +1,7 @@
 import env from '../../config/env.js';
 import logger from '../logger.js';
 import { badRequest } from '../errors.js';
+import { describe } from '../routeDoc.js';
 
 const VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
@@ -11,7 +12,7 @@ const VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
  * Put it AFTER the upload middleware on multipart forms, BEFORE validate().
  */
 export default function captcha() {
-  return async (req, _res, next) => {
+  return describe(async (req, _res, next) => {
     const token = req.body?.captchaToken ?? req.get('cf-turnstile-response');
     if (req.body && typeof req.body === 'object') delete req.body.captchaToken; // not part of the form data
 
@@ -33,5 +34,5 @@ export default function captcha() {
       logger.error({ err }, 'Captcha service unreachable');
       next(badRequest('Could not check the captcha, please try again', 'CAPTCHA_UNAVAILABLE'));
     }
-  };
+  }, { captcha: true });
 }

@@ -10,7 +10,7 @@ import { schoolInfo } from '../settings/settings.service.js';
  * (so result day does not overload the server) and on demand if it is missing.
  * The reference number and verification token are created once and never change.
  */
-export const verifyUrl = (token) => `${env.APP_URL}/verify/${token}`;
+export const verifyUrl = (token) => `${env.PORTAL_URL}/verify/${token}`;
 
 export async function generateResultDocument({ resultId }) {
   const result = await Result.findById(resultId);
